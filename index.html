@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b1417">
+<title>رحلة حمودي 💪</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1417;--card:#261b20;--card2:#2f2228;--line:#3b2b32;--pink:#ec5f8a;--pink2:#f48fb1;--ink:#f6eef1;--mut:#b8a3ab;--ok:#3fbf75;--okbg:#1f3a2b;--hard:#f0a14a;--hardbg:#41301d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo Bhaijaan 2","Tajawal","Segoe UI",Tahoma,sans-serif;line-height:1.65}
+main{max-width:520px;margin:0 auto;padding:16px 14px 48px}
+h1{text-align:center;font-size:1.7rem;font-weight:800;margin:6px 0 14px}
+.tabs{display:flex;background:var(--card);border-radius:16px;padding:4px;margin-bottom:14px}
+.tab{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-weight:700;padding:10px;border-radius:13px;cursor:pointer}
+.tab.on{background:var(--pink);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+.card h2{font-size:1.05rem;margin:0 0 10px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px}
+.stat b{display:block;font-size:2rem;color:var(--pink2);line-height:1.2}
+.stat span{font-size:.78rem;color:var(--mut)}
+.bar{height:8px;border-radius:6px;background:var(--card2);margin:12px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--pink2));transition:width .5s}
+.small{font-size:.82rem;color:var(--mut)}
+.status{text-align:center;font-weight:700;font-size:1.05rem;cursor:pointer}
+.status.done{color:var(--ok)}.status.hard{color:var(--hard)}
+.choices{display:none;gap:10px;margin-top:12px}
+.choices.show{display:flex}
+.choices button{flex:1;border:0;border-radius:14px;padding:13px 6px;font:inherit;font-weight:700;cursor:pointer}
+.c-ok{background:var(--ok);color:#06210f}.c-hard{background:var(--hardbg);color:var(--hard);border:1px solid var(--hard)!important}
+.note{text-align:center;margin-top:10px;color:var(--ink);font-size:.95rem;min-height:1.4em}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-h button{border:0;background:var(--card2);color:var(--pink2);width:34px;height:34px;border-radius:10px;font-size:1.1rem;cursor:pointer;font-family:inherit}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.d{aspect-ratio:1;border-radius:10px;background:var(--card2);color:var(--mut);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:600}
+.d.h{background:none;font-size:.72rem}
+.d.s{background:var(--okbg);color:var(--ok);border:1px solid var(--ok)}
+.d.f{background:var(--hardbg);color:var(--hard);border:1px solid var(--hard)}
+.d.t{outline:2px solid var(--pink)}
+.legend{display:flex;justify-content:center;gap:16px;margin-top:10px;font-size:.8rem;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:5px;vertical-align:-1px}
+.road .r{display:flex;gap:12px;align-items:center;padding:11px 12px;margin-bottom:8px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.road .r.open{border-color:var(--pink);background:#3a2530}
+.road .r .t{flex:1}
+.road .r b{display:block;font-size:.98rem}
+.road .r span{font-size:.82rem;color:var(--mut)}
+.road .r .l{font-size:1.2rem}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.badge{text-align:center;padding:10px 4px;border-radius:14px;background:var(--card2);font-size:.82rem;color:var(--mut);opacity:.55;filter:grayscale(1)}
+.badge.on{opacity:1;filter:none;color:var(--ink);border:1px solid var(--pink)}
+.badge em{display:block;font-style:normal;font-size:1.6rem}
+.honest{background:#33262c;border-radius:14px;padding:12px;font-size:.9rem;color:var(--ink)}
+.letter{background:var(--card2);border-radius:14px;padding:12px 14px;margin-bottom:10px;border-right:3px solid var(--pink)}
+.letter small{color:var(--mut)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title"></h1>
+<div class="tabs">
+  <button class="tab on" data-t="today">اليوم</button>
+  <button class="tab" data-t="msgs">رسايلي ليه 💌</button>
+</div>
+
+<section id="today">
+  <div class="card">
+    <div class="stats">
+      <div class="stat"><b id="sStreak">0</b><span>أيام متتالية 🔥</span></div>
+      <div class="stat"><b id="sPts">0</b><span>نقاطك ⭐</span></div>
+      <div class="stat"><b id="sTotal">0</b><span>إجمالي الأيام ✅</span></div>
+    </div>
+    <div class="bar"><i id="lvBar"></i></div>
+    <div class="small" id="lvTxt"></div>
+  </div>
+
+  <div class="card">
+    <div class="status" id="status"></div>
+    <div class="choices" id="choices">
+      <button class="c-ok" id="bOk">عدّى يوم حلو ✅</button>
+      <button class="c-hard" id="bHard">النهارده كان صعب 🧡</button>
+    </div>
+    <div class="note" id="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>الشهر ده 📅</h2>
+    <div class="cal-h"><button id="prev">›</button><b id="mon"></b><button id="next">‹</button></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>عدّى</span><span><i style="background:var(--hard)"></i>صعب</span><span>(السبت أول الأسبوع)</span></div>
+  </div>
+
+  <div class="card road">
+    <h2>طريق المكافآت 🎁</h2>
+    <div class="small" id="goal" style="margin-bottom:10px"></div>
+    <div id="rewards"></div>
+  </div>
+
+  <div class="card">
+    <h2>الإنجازات 🏅</h2>
+    <div class="badges" id="badges"></div>
+  </div>
+
+  <div class="honest">🤝 الاتفاق بينكم: الأمانة أهم من السكور. علّم بالحقيقة دايماً، حتى لو يوم وقعت. الصراحة نفسها إنجاز.</div>
+</section>
+
+<section id="msgs" class="hidden">
+  <div id="letters"></div>
+</section>
+</main>
+
+<script>
+/* ============ إعدادات: منة بتعدّل في الجزء ده بس ============ */
+const CONFIG = {
+  title: "رحلة حمودي 💪",
+  // رابط استقبال النتيجة (فاضي لحد ما نربط الإشعار)
+  NOTIFY_URL: "https://api.web3forms.com/submit",
+  NOTIFY_KEY: "4bba156e-5d1e-4260-9e54-2f058b9bfa53",
+  // أول يوم في الرحلة (سنة-شهر-يوم). رسالة اليوم الأول بتظهر في اليوم ده.
+  START_DATE: "2026-11-30",
+  // رسايل منة ليه: واحدة لكل يوم بالترتيب (رسالة ١ في أول يوم، ٢ في تاني يوم...). عدّلي أي رسالة براحتك.
+  dailyMessages: [
+    "صباح الخير يا حمودي 🌞 النهارده أول يوم في رحلتنا، وأنا مبسوطة إنك اخترت تبدأ. فخورة بيك من دلوقتي.",
+    "يوم تاني ورا بعض؟ ده معناه إنك أقوى مما كنت فاكر. كمّل يا بطل 💪",
+    "عارف إيه أحلى حاجة فيك؟ إنك بتحاول عشانا إحنا الاتنين. ده بيفرق معايا جداً 💗",
+    "٣ أيام! مش حاجة صغيرة خالص. استنى مفاجأة صغيرة منّي 😉",
+    "النهارده افتكر ليه بدأت. الهدف ده أكبر من أي لحظة ضعف، وإنت قده.",
+    "أنا مش مستنية إنك تكون كامل، أنا مستنية إنك تكمّل. وإنت بتكمّل 🌸",
+    "أسبوع كامل! بجد فخورة بيك أوي. إنت راجل بحق وحقيقي 🏆",
+    "لما تحس إن اليوم تقيل، افتح الرسالة دي واعرف إن في حد جنبك ومصدّق فيك.",
+    "كل يوم بتعدّيه بيبني حاجة حلوة في شخصيتك وفي بيتنا اللي جاي 🏡",
+    "إنت مش لوحدك في ده. أنا معاك في كل خطوة، حتى لو بعيد عنك.",
+    "النهارده اشغل نفسك بحاجة بتحبها: رياضة، لعبة، مشوار، أو صلاة وهدوء. وبعدين احكيلي عن يومك 🤍",
+    "قوة الإرادة زي العضلة، كل يوم بتتمرن بتكبر. وإنت دلوقتي أقوى من الأسبوع اللي فات.",
+    "بحبك لأنك بتختار الصح حتى لو مش سهل. ده اللي بيعمل الفرق.",
+    "نص الطريق للأسبوعين خلص! ركّز على النهارده بس، وسيب بكرة لبكرة.",
+    "أسبوعين كاملين 🎉 تخيل لو حد قالك من شهر إنك هتعملها. إنت عملتها!",
+    "لو حسيت بضغط، خد نفس عميق، اشرب مية، وأخرج من المكان شوية. الإحساس بيعدّي، وإنت بتكبر.",
+    "أنا بتخيل مستقبلنا وبفرح، وجزء كبير من الفرحة دي هو إنت وانت بتتغلّب على نفسك 💍",
+    "النهارده مش لازم تكون مثالي. يكفي إنك تكون صادق وتحاول. وإنت بتعمل الاتنين.",
+    "كل مرة بتقول لا للحاجة اللي بتتعبك، بتقول نعم لنفسك ولينا. شكراً يا حمودي.",
+    "فاضل ١١ يوم على الشهر. شوية بشوية، وأنا هاحتفل معاك بجد 🥳",
+    "إنت بقيت بتنام أحسن وتحس بطاقة أكتر؟ لاحظ الفرق ده. جسمك بيشكرك.",
+    "بفتخر بيك قدام نفسي قبل أي حد. إنت بتكسب نفسك كل يوم.",
+    "لو كان في يوم صعب فات، إنت أصلاً أقوى منه وكملت. ده الدليل.",
+    "أنا عارفة إن في أيام الواحد بيكون تعبان نفسياً. اتكلم معايا لما تحب، من غير خوف ومن غير حكم 🌷",
+    "٣ أسابيع! إنت بتعمل حاجة كبيرة بجد. أنا مش بقول كلام، أنا فعلاً شايفاه.",
+    "النهارده افتكر كل الحاجات الحلوة اللي ليك: شغلك، أهلك، أحلامك، وأنا. كلها تستاهل إنك تحميها.",
+    "الصراحة معايا هي أغلى حاجة عندي. وإنت بتديها لي كل يوم، شكراً من قلبي 💗",
+    "فاضل أيام قليلة على الشهر! قرّبنا جداً، وأنا متحمسة أكتر منك 😄",
+    "إنت قارب تعدّي الشهر. اللي عمله ده أنا هفضل أحكي عنه بفخر طول عمري.",
+    "يوم ٣٠ 🏆 مبروك يا بطل. شهر كامل من الاختيارات الحلوة. استنى مني حاجة تفرّحك. وده مش آخر الطريق، ده بداية أقوى."
+  ],
+  // رسايل إضافية لطيفة بتظهر لو علّم إن النهارده كان صعب
+  hardMessages: [
+    "مفيش مشكلة يا حمودي 🤍 إنك قلت الحقيقة معناه إنك شجاع. بكرة صفحة جديدة وأنا جنبك.",
+    "يوم صعب مش معناه إنك فشلت. معناه إنك إنسان وبتحاول. أنا فخورة بصراحتك.",
+    "اللي حصل النهارده مش هيغيّر رأيي فيك ولا حبي ليك. قوم، اشرب حاجة حلوة، وكمّل بكرة 💗",
+    "السقوط جزء من الطريق، والمهم إنك رجعت وقلتلي. ده نص النجاح.",
+    "النهارده كان تقيل؟ عدّى. إحنا بنبدأ من جديد سوا، من غير لوم ومن غير زعل.",
+    "شكراً إنك مخبّتش عليا. أنا معاك، وبكرة فرصة جديدة وإنت أقوى مما بتحس 🌷"
+  ],
+  // رسايل ثابتة تفضل في تبويب "رسايلي ليه"
+  letters: [
+    {title:"من منة 💗", text:"اكتبي هنا رسالة ثابتة ليه."}
+  ],
+  // طريق المكافآت: عدد الأيام المتتالية + المكافأة اللي منة بتحددها
+  rewards: [
+    {days:1,  icon:"🌱", title:"أول يوم",   note:"اكتبي هنا المكافأة"},
+    {days:3,  icon:"🔥", title:"٣ أيام",    note:"اكتبي هنا المكافأة"},
+    {days:7,  icon:"⭐", title:"أسبوع",     note:"اكتبي هنا المكافأة"},
+    {days:14, icon:"🥈", title:"أسبوعين",   note:"اكتبي هنا المكافأة"},
+    {days:30, icon:"🏆", title:"شهر",       note:"اكتبي هنا المكافأة"},
+    {days:60, icon:"👑", title:"شهرين",     note:"اكتبي هنا المكافأة"},
+    {days:100,icon:"💎", title:"١٠٠ يوم",   note:"اكتبي هنا المكافأة"}
+  ]
+};
+/* =========================================================== */
+
+const KEY="hamoudi_log_v1", POINTS_OK=10, POINTS_HARD=3, LEVEL=50;
+const LEVELS=["مبتدئ","مثابر","قوي","بطل","أسطورة"];
+const log=JSON.parse(localStorage.getItem(KEY)||"{}");
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const $=id=>document.getElementById(id);
+const today=new Date(), T=ymd(today);
+const dayNo=()=>Math.floor((new Date(T+"T12:00:00")-new Date(CONFIG.START_DATE+"T12:00:00"))/864e5);
+const msgFor=i=>CONFIG.dailyMessages[((i%CONFIG.dailyMessages.length)+CONFIG.dailyMessages.length)%CONFIG.dailyMessages.length];
+document.title=CONFIG.title; $("title").textContent=CONFIG.title;
+
+function stats(){
+  let cur=0,d=new Date(today);
+  if(!log[ymd(d)]) d.setDate(d.getDate()-1);
+  while(log[ymd(d)]==="s"){cur++;d.setDate(d.getDate()-1);}
+  let best=0,run=0,total=0,pts=0;
+  Object.keys(log).sort().forEach(k=>{
+    const p=new Date(k+"T12:00:00");p.setDate(p.getDate()-1);
+    if(log[k]==="s"){run=(log[ymd(p)]==="s")?run+1:1;total++;pts+=POINTS_OK}
+    else{run=0;pts+=POINTS_HARD}
+    best=Math.max(best,run);
+  });
+  return {cur,best,total,pts};
+}
+function render(){
+  const s=stats();
+  $("sStreak").textContent=AR(s.cur);$("sPts").textContent=AR(s.pts);$("sTotal").textContent=AR(s.total);
+  const lv=Math.floor(s.pts/LEVEL), into=s.pts%LEVEL;
+  $("lvBar").style.width=(into/LEVEL*100)+"%";
+  $("lvTxt").textContent="المستوى: "+LEVELS[Math.min(lv,LEVELS.length-1)]+" — فاضل "+AR(LEVEL-into)+" نقطة للمستوى الجاي";
+  // status
+  const st=$("status"), v=log[T];
+  st.className="status "+(v==="s"?"done":v==="f"?"hard":"");
+  if(v==="s") st.textContent="حمودي علّم النهارده ✅ يوم حلو";
+  else if(v==="f") st.textContent="حمودي كان صريح النهارده 🧡 وده بطولة";
+  else st.textContent="حمودي لسه معلّمش النهارده ⏳";
+  if(!v) $("note").textContent=msgFor(dayNo());
+  // rewards
+  const next=CONFIG.rewards.find(r=>s.best<r.days);
+  $("goal").textContent= next?"الهدف الجاي: "+next.icon+" "+next.title+" — فاضل "+AR(next.days-s.cur>0?next.days-s.cur:next.days)+" يوم":"وصلت لكل المكافآت! 🎉";
+  $("rewards").innerHTML=CONFIG.rewards.map(r=>{
+    const o=s.best>=r.days;
+    return `<div class="r ${o?"open":""}"><div class="l">${o?"🎁":"🔒"}</div><div class="t"><b>${r.icon} ${r.title}</b><span>${o?r.note:"بتتفتح لما توصل "+AR(r.days)+" يوم متتالي"}</span></div></div>`;
+  }).join("");
+  $("badges").innerHTML=CONFIG.rewards.map(r=>`<div class="badge ${s.best>=r.days?"on":""}"><em>${r.icon}</em>${r.title}</div>`).join("");
+  drawCal();
+}
+let view=new Date(today.getFullYear(),today.getMonth(),1);
+function drawCal(){
+  $("mon").textContent=view.toLocaleDateString("ar-EG",{month:"long",year:"numeric"});
+  let h=["س","ح","ن","ث","ر","خ","ج"].map(x=>`<div class="d h">${x}</div>`).join("");
+  const off=(view.getDay()+1)%7;
+  for(let i=0;i<off;i++)h+="<div></div>";
+  const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(let i=1;i<=n;i++){
+    const k=view.getFullYear()+"-"+pad(view.getMonth()+1)+"-"+pad(i);
+    h+=`<div class="d ${log[k]||""} ${k===T?"t":""}">${AR(i)}</div>`;
+  }
+  $("grid").innerHTML=h;
+}
+$("prev").onclick=()=>{view.setMonth(view.getMonth()-1);drawCal()};
+$("next").onclick=()=>{view.setMonth(view.getMonth()+1);drawCal()};
+
+$("status").onclick=()=>$("choices").classList.toggle("show");
+async function notify(ok){
+  if(!CONFIG.NOTIFY_URL) return null;
+  const s=stats();
+  try{
+    const r=await fetch(CONFIG.NOTIFY_URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({access_key:CONFIG.NOTIFY_KEY,subject:"رحلة حمودي",
+        message:(ok?"✅ حمودي علّم: يوم حلو":"🧡 حمودي علّم: النهارده كان صعب")+" | السلسلة: "+s.cur+" | "+T,
+        result:ok?"success":"hard",date:T,streak:s.cur})});
+    return r.ok;
+  }catch(e){return false}
+}
+async function mark(ok){
+  log[T]=ok?"s":"f";
+  localStorage.setItem(KEY,JSON.stringify(log));
+  $("choices").classList.remove("show");
+  render();
+  const c=stats().cur;
+  $("note").textContent= ok
+    ? (c>=2?"برافو يا حمودي! "+AR(c)+" أيام ورا بعض 🌟":"يوم أخضر! بداية حلوة 🌟")
+    : CONFIG.hardMessages[Math.floor(Math.random()*CONFIG.hardMessages.length)];
+  const sent=await notify(ok);
+  if(sent===true) $("note").textContent+=" (وصلت لمنة 💌)";
+  if(sent===false) $("note").textContent+=" (ماوصلتش لمنة، جرّب تاني)";
+}
+$("bOk").onclick=()=>mark(true);
+$("bHard").onclick=()=>mark(false);
+
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
+  $("today").classList.toggle("hidden",b.dataset.t!=="today");
+  $("msgs").classList.toggle("hidden",b.dataset.t!=="msgs");
+});
+function renderLetters(){
+  const n=Math.max(0,dayNo());
+  let h=`<div class="letter" style="border-right-width:5px"><small>رسالة النهارده 💌 (يوم ${AR(n+1)})</small><p style="margin:6px 0 0;font-size:1.1rem">${msgFor(n)}</p></div>`;
+  for(let i=n-1;i>=Math.max(0,n-6);i--) h+=`<div class="letter" style="opacity:.8"><small>يوم ${AR(i+1)}</small><p style="margin:6px 0 0">${msgFor(i)}</p></div>`;
+  h+=CONFIG.letters.map(l=>`<div class="letter"><b>${l.title}</b><p style="margin:6px 0 0">${l.text}</p></div>`).join("");
+  $("letters").innerHTML=h;
+}
+renderLetters();
+render();
+</script>
+</body>
+</html>
